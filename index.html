@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>海南「三亚3晚 + 万宁3晚 + 海口1晚」8天7晚跨年慢游正式方案（2026.12.26 - 2027.01.02）</title>
+  <style>
+    :root {
+      --bg: #f6f9fb;
+      --surface: #ffffff;
+      --surface-soft: #f0f6fa;
+      --border: #e2ebf0;
+      --text: #162536;
+      --text-muted: #5a6f82;
+      --primary: #0b7ea8;
+      --primary-soft: #e6f4fa;
+      --accent: #e07a24;
+      --accent-soft: #fff4ea;
+      --teal: #0d9488;
+      --teal-soft: #e6f7f5;
+      --rose: #dc264c;
+      --rose-soft: #fff0f3;
+      --purple: #6d28d9;
+      --purple-soft: #f3effe;
+      --shadow: 0 6px 24px rgba(15, 42, 68, 0.06);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+
+    /* Hero 封面 */
+    .hero {
+      background: linear-gradient(135deg, #0b5a7d 0%, #0e82a6 55%, #19a3b2 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 36px 32px 30px;
+      box-shadow: 0 14px 36px rgba(11, 90, 125, 0.22);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 14px;
+    }
+    .hero h1 { font-size: 27px; font-weight: 800; letter-spacing: -0.3px; margin-bottom: 8px; line-height: 1.3; }
+    .hero-sub { font-size: 15px; opacity: 0.92; margin-bottom: 24px; }
+    .hero-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .stat-box {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .stat-label { font-size: 12px; opacity: 0.85; margin-bottom: 3px; }
+    .stat-value { font-size: 15px; font-weight: 700; }
+
+    /* 快捷导航 */
+    .quick-nav { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 16px; margin-bottom: 8px; -webkit-overflow-scrolling: touch; }
+    .quick-nav a {
+      flex: 0 0 auto;
+      text-decoration: none;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .quick-nav a:hover { color: var(--primary); border-color: var(--primary); background: var(--primary-soft); }
+
+    /* 通用区块 */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-title { font-size: 19px; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 8px; }
+    .section-note { font-size: 13px; color: var(--text-muted); }
+
+    /* 互动总地图 */
+    .map-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--text-muted); }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .line-sample { width: 20px; height: 0; border-top: 2.5px solid #0284c7; display: inline-block; }
+    .map-wrap { width: 100%; overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); background: #e2f3fc; margin-bottom: 14px; }
+    .map-inner { min-width: 720px; }
+    .map-svg { width: 100%; height: auto; display: block; user-select: none; }
+    .map-node { cursor: pointer; }
+    .map-node:hover circle.main-dot { filter: brightness(1.12); }
+    .svg-lbl {
+      font-size: 12.5px;
+      font-weight: 600;
+      fill: #162536;
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 3.6px;
+      stroke-linejoin: round;
+    }
+    .svg-sub {
+      font-size: 11.5px;
+      fill: #475569;
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 3px;
+      stroke-linejoin: round;
+    }
+    .svg-sea { font-size: 12px; font-style: italic; fill: #64748b; opacity: 0.78; letter-spacing: 1px; }
+
+    .map-panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .map-panel-info { flex: 1 1 380px; min-width: 0; }
+    .map-badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .badge { display: inline-block; padding: 2px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; color: #ffffff; background: var(--primary); }
+    .badge-soft { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; background: var(--primary-soft); color: var(--primary); }
+    .map-panel-title { font-size: 15.5px; font-weight: 700; color: var(--text); }
+    .map-panel-desc { font-size: 13.5px; color: var(--text-muted); margin-top: 2px; }
+    .map-controls { display: flex; gap: 8px; flex-shrink: 0; }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .btn-primary { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+    .btn-primary:hover { background: #09698d; color: #ffffff; }
+
+    /* 表格 */
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 580px; }
+    th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-soft); color: var(--text-muted); font-weight: 600; font-size: 12.5px; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    .price { font-weight: 700; color: var(--primary); white-space: nowrap; }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; margin-left: 4px; }
+    .pill-ok { background: var(--teal-soft); color: var(--teal); }
+    .pill-hot { background: var(--accent-soft); color: var(--accent); }
+
+    /* 酒店三站网格 */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .sub-card { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; }
+    .sub-card h3 { font-size: 14.5px; font-weight: 700; margin-bottom: 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+    .hotel-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 11px; margin-bottom: 8px; }
+    .hotel-item:last-child { margin-bottom: 0; }
+    .hotel-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: 3px; flex-wrap: wrap; }
+    .hotel-name { font-weight: 700; font-size: 13.5px; }
+    .hotel-meta { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+    .star-tag {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #fef3c7;
+      color: #92400e;
+      margin-right: 4px;
+      vertical-align: 1px;
+    }
+    .hotel-maps-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .hotel-map-card {
+      background: #f4fafe;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px 10px;
+      overflow-x: auto;
+    }
+    .hotel-map-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .hotel-map-inner { min-width: 640px; }
+    .hmap-svg { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid #dbeaf3; }
+    .hmap-lbl { font-size: 12px; font-weight: 700; fill: #162536; paint-order: stroke; stroke: #ffffff; stroke-width: 3.4px; stroke-linejoin: round; }
+    .hmap-sub { font-size: 11px; fill: #475569; paint-order: stroke; stroke: #ffffff; stroke-width: 2.8px; stroke-linejoin: round; }
+    .hmap-sea { font-size: 11.5px; font-style: italic; fill: #0369a1; opacity: 0.72; letter-spacing: 1px; }
+
+    /* 逐日行程与小地图 */
+    .day-list { display: flex; flex-direction: column; gap: 14px; }
+    .day-card { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface); }
+    .day-card.nye-card { border-color: #f8b4c4; box-shadow: 0 4px 18px rgba(220, 38, 76, 0.08); }
+    .day-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 18px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+    }
+    .day-card.nye-card .day-head { background: var(--rose-soft); border-bottom-color: #f8b4c4; }
+    .day-head-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .day-num { font-size: 12.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px; color: #ffffff; background: var(--primary); }
+    .day-card.nye-card .day-num { background: var(--rose); }
+    .day-title { font-size: 15.5px; font-weight: 700; }
+    .day-stay { font-size: 12.5px; color: var(--text-muted); font-weight: 600; }
+
+    .day-mini-map-wrap { padding: 12px 18px 2px; }
+    .day-mini-map-box { width: 100%; overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); background: #f4fafe; }
+    .day-card.nye-card .day-mini-map-box { border-color: #f8cad5; background: #fff8fa; }
+    .day-mini-map-inner { min-width: 600px; }
+    .mini-svg { width: 100%; height: auto; display: block; user-select: none; }
+    .mini-lbl {
+      font-size: 12px;
+      font-weight: 700;
+      fill: #162536;
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 3.5px;
+      stroke-linejoin: round;
+    }
+    .mini-sub {
+      font-size: 11px;
+      fill: #475569;
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 2.8px;
+      stroke-linejoin: round;
+    }
+
+    .day-body { padding: 14px 18px 16px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; }
+    .block-label { font-size: 12px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.4px; margin-bottom: 6px; }
+    .day-points { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 13.8px; }
+    .day-points li { padding-left: 14px; position: relative; }
+    .day-points li::before { content: "•"; position: absolute; left: 0; color: var(--primary); font-weight: 800; }
+    .food-box { background: #fffcf7; border: 1px solid #f4e4cb; border-radius: 10px; padding: 11px 13px; font-size: 13.3px; }
+    .food-box strong { color: #9a4a0a; }
+    .nye-box {
+      margin-top: 10px;
+      background: var(--rose-soft);
+      border: 1px dashed #f47292;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #881337;
+    }
+
+    /* 预算切换 */
+    .tier-switch { display: inline-flex; background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 4px; }
+    .tier-btn { border: none; background: transparent; color: var(--text-muted); padding: 6px 14px; border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.18s; }
+    .tier-btn.active { background: var(--primary); color: #ffffff; box-shadow: 0 2px 6px rgba(11, 126, 168, 0.25); }
+    .budget-summary {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--primary-soft);
+      border: 1px solid #bae3f4;
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+    .budget-big { font-size: 22px; font-weight: 800; color: var(--primary); }
+
+    /* 备忘清单 */
+    .checklist { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      cursor: pointer;
+      font-size: 13.5px;
+      transition: opacity 0.18s;
+    }
+    .check-item input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--teal); flex-shrink: 0; }
+    .check-item.done { opacity: 0.58; text-decoration: line-through; }
+
+    .tip-bar {
+      margin-top: 12px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: #7c3b07;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .grid-3, .hotel-maps-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .hero { padding: 26px 20px 22px; }
+      .hero h1 { font-size: 21px; }
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
+      .day-body, .checklist { grid-template-columns: 1fr; }
+      .section { padding: 18px 15px; }
+    }
+    @media print {
+      body { background: #ffffff; }
+      .quick-nav, .map-controls, .no-print { display: none !important; }
+      .section, .day-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 顶部封面 -->
+    <header class="hero">
+      <div class="hero-tag">🌴 2026–2027 跨年暖冬旅行 · 山海 + 老城烟火正式版</div>
+      <h1>海南「三亚3晚 + 万宁3晚 + 海口1晚」8天7晚慢游方案</h1>
+      <p class="hero-sub">北京出发 · 2位女性休闲度假 ｜ 2026年12月26日（周六）去 — 2027年1月2日（周六）回</p>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-label">三城单向动线</div>
+          <div class="stat-value">三亚 → 万宁 → 海口</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">住宿标准</div>
+          <div class="stat-value">7晚全真·海景房</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">人均总预算</div>
+          <div class="stat-value">¥6,776 – ¥8,546</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">收尾亮点</div>
+          <div class="stat-value">骑楼老街 · 老爸茶</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 快捷导航 -->
+    <nav class="quick-nav no-print" aria-label="快捷导航">
+      <a href="#map">🗺 全程互动路线图</a>
+      <a href="#flights">✈ 开口航班与高铁</a>
+      <a href="#hotels">🏨 三城真海景酒店</a>
+      <a href="#itinerary">📅 D1–D8 每日小地图与餐厅</a>
+      <a href="#budget">💰 预算自动核算</a>
+      <a href="#checklist">✅ 行前必做清单</a>
+    </nav>
+
+    <!-- 一、全程互动地图 -->
+    <section id="map" class="section">
+      <div class="section-head">
+        <h2 class="section-title">🗺 全程单向路线地图（山海度假 + 椰城人文收尾）</h2>
+        <div class="map-legend">
+          <span class="legend-item"><span class="line-sample" style="border-top-style:dashed;border-color:#0284c7;"></span>直飞航班</span>
+          <span class="legend-item"><span class="line-sample" style="border-color:#d97706;"></span>东线专车</span>
+          <span class="legend-item"><span class="line-sample" style="border-top-style:dashed;border-color:#7c3aed;"></span>环岛高铁</span>
+          <span class="legend-item"><span style="width:10px;height:10px;border-radius:50%;background:#dc264c;display:inline-block;"></span>12/31 跨年</span>
+        </div>
+      </div>
+
+      <div class="map-wrap">
+        <div class="map-inner">
+          <svg class="map-svg" viewBox="0 0 860 325" xmlns="http://www.w3.org/2000/svg" aria-label="三亚万宁海口8天7晚顺序路线图">
+            <defs>
+              <marker id="arr-air" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
+              </marker>
+              <marker id="arr-road" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+              </marker>
+              <marker id="arr-boat" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0891b2"/>
+              </marker>
+              <marker id="arr-rail" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+              </marker>
+            </defs>
+
+            <!-- 海南岛轮廓 -->
+            <path d="M 510,42 C 568,40 616,52 630,82 C 642,112 620,156 580,194 C 534,234 470,272 390,284 C 310,296 250,280 218,246 C 188,214 202,166 252,130 C 308,90 410,46 510,42 Z"
+                  fill="#ffffff" stroke="#94a3b8" stroke-width="1.8"/>
+            <circle cx="222" cy="282" r="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+
+            <text x="20" y="26" class="svg-sub">↑ 北  ｜  点击地图上任意数字圆点（1–8），按顺序预览每日安排</text>
+            <text x="268" y="140" class="svg-sea">海 南 岛  Hainan Island</text>
+            <text x="665" y="280" class="svg-sea">南 海  South China Sea</text>
+
+            <!-- 北京出入口 -->
+            <rect x="724" y="24" width="114" height="28" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+            <text x="781" y="42" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#0369a1;">北京 PEK / PKX</text>
+
+            <!-- 去程航线 -->
+            <path d="M 724,38 C 440,16 150,92 254,236" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#arr-air)">
+              <animate attributeName="stroke-dashoffset" from="0" to="-220" dur="14s" repeatCount="indefinite"/>
+            </path>
+            <text x="108" y="136" class="svg-sub">✈ D1 直飞约4h</text>
+
+            <!-- 三亚段 -->
+            <path d="M 276,252 L 336,270" fill="none" stroke="#d97706" stroke-width="2.4" marker-end="url(#arr-road)"/>
+            <path d="M 336,276 L 236,282" fill="none" stroke="#0891b2" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-boat)">
+              <animate attributeName="stroke-dashoffset" from="0" to="-120" dur="12s" repeatCount="indefinite"/>
+            </path>
+
+            <!-- 三亚直奔万宁（顺路陵水午歇） -->
+            <path d="M 362,272 C 425,256 485,226 524,205" fill="none" stroke="#d97706" stroke-width="2.8" marker-end="url(#arr-road)"/>
+            <text x="415" y="268" class="svg-sub">🚗 D4 高速1.5h直达万宁</text>
+            <path d="M 544,190 L 568,162" fill="none" stroke="#0d9488" stroke-width="2.4"/>
+
+            <!-- D7 环岛高铁1h赴海口住1晚 -->
+            <path d="M 578,140 C 584,116 572,92 558,76" fill="none" stroke="#7c3aed" stroke-width="2.8" stroke-dasharray="6 3" marker-end="url(#arr-rail)">
+              <animate attributeName="stroke-dashoffset" from="0" to="-180" dur="10s" repeatCount="indefinite"/>
+            </path>
+            <text x="588" y="114" class="svg-sub">🚄 D7 高铁1h赴海口</text>
+
+            <!-- D8 海口市区 -> 美兰机场 -> 北京 -->
+            <path d="M 562,64 L 598,64" fill="none" stroke="#d97706" stroke-width="2.2" marker-end="url(#arr-road)"/>
+            <path d="M 622,60 Q 672,48 720,40" fill="none" stroke="#0284c7" stroke-width="2.4" stroke-dasharray="6 5" marker-end="url(#arr-air)">
+              <animate attributeName="stroke-dashoffset" from="0" to="-220" dur="14s" repeatCount="indefinite"/>
+            </path>
+            <text x="652" y="75" class="svg-sub">✈ D8 回京3h45m</text>
+
+            <g id="map-nodes-layer"></g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="map-panel">
+        <div class="map-panel-info">
+          <div class="map-badge-row">
+            <span id="panel-badge" class="badge">第 1 站 · D1 12/26</span>
+            <span id="panel-tag" class="badge-soft">直飞 4h</span>
+          </div>
+          <div id="panel-title" class="map-panel-title"></div>
+          <div id="panel-desc" class="map-panel-desc"></div>
+        </div>
+        <div class="map-controls no-print">
+          <button class="btn" onclick="stepStop(-1)">← 上一站</button>
+          <button class="btn btn-primary" onclick="stepStop(1)">下一站 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 二、大交通 -->
+    <section id="flights" class="section">
+      <div class="section-head">
+        <h2 class="section-title">✈ 大交通推荐：北京 → 三亚进，海口 → 北京出</h2>
+        <span class="section-note">2026年12月13日实测含税单程参考价（均含免费托运行李）</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>航段与日期</th>
+              <th>推荐航班（白班直飞）</th>
+              <th>起降时间与机场</th>
+              <th>飞行时长</th>
+              <th>含税参考价</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td rowspan="4"><strong>去程 · 12/26（周六）</strong><br><span style="color:var(--text-muted);font-size:12px;">北京 → 三亚(SYX)</span></td>
+              <td>东航 <strong>MU 6377</strong> <span class="pill pill-ok">早到充裕</span></td>
+              <td>07:55 北京大兴(PKX) → 11:40 三亚凤凰(SYX T1)</td>
+              <td>3h45m</td>
+              <td class="price">¥1,632</td>
+            </tr>
+            <tr>
+              <td>国航 <strong>CA 1377</strong> <span class="pill pill-ok">午后舒适</span></td>
+              <td>13:45 北京首都(PEK T3) → 17:45 三亚凤凰(SYX T3)</td>
+              <td>4h00m</td>
+              <td class="price">¥1,665</td>
+            </tr>
+            <tr>
+              <td>国航 <strong>CA 1345</strong> <span class="pill pill-hot">余票紧张</span></td>
+              <td>15:30 北京首都(PEK T3) → 19:35 三亚凤凰(SYX T3)</td>
+              <td>4h05m</td>
+              <td class="price">¥1,585</td>
+            </tr>
+            <tr>
+              <td>南航 <strong>CZ 8230</strong> <span class="pill pill-ok">最低价</span></td>
+              <td>17:15 北京大兴(PKX) → 21:10 三亚凤凰(SYX T1)</td>
+              <td>3h55m</td>
+              <td class="price">¥1,414</td>
+            </tr>
+            <tr>
+              <td rowspan="3"><strong>返程 · 01/02（周六）</strong><br><span style="color:var(--text-muted);font-size:12px;">海口(HAK) → 北京</span></td>
+              <td>南航 <strong>CZ 6638</strong> <span class="pill pill-ok">强烈推荐</span></td>
+              <td>15:35 海口美兰(HAK T2) → 19:20 北京大兴(PKX)</td>
+              <td>3h45m</td>
+              <td class="price">¥757</td>
+            </tr>
+            <tr>
+              <td>中联航 <strong>KN 5810</strong> / 南航 <strong>CZ 6157</strong></td>
+              <td>12:55 / 12:40 海口美兰 → 16:40 / 16:15 大兴(PKX)</td>
+              <td>3h40m</td>
+              <td class="price">¥757 – ¥777</td>
+            </tr>
+            <tr>
+              <td>国航 <strong>CA 1362</strong> <span class="pill pill-ok">首都机场</span></td>
+              <td>11:35 海口美兰(HAK T1) → 15:25 北京首都(PEK T3)</td>
+              <td>3h50m</td>
+              <td class="price">¥797</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tip-bar">
+        💡 <strong>住海口 1 晚的最大好处：</strong>返程选 <strong>15:35 起飞的 CZ 6638</strong>，1月2日上午有完整半天逛骑楼老街、喝老字号老爸茶，下午 13:30 从市区打车仅 <strong>30 分钟</strong>直达美兰机场，完全没有当天跨城赶高铁转飞机的焦虑！
+      </div>
+    </section>
+
+    <!-- 三、三城真海景酒店精选 -->
+    <section id="hotels" class="section">
+      <div class="section-head">
+        <h2 class="section-title">🏨 7晚酒店精选（三亚3晚 + 万宁3晚 + 海口1晚）</h2>
+        <span class="section-note">2人1间房 · 已标明星级、具体房型、面积/楼层与含税参考总价</span>
+      </div>
+      <div class="grid-3">
+        <!-- 三亚 3晚 -->
+        <div class="sub-card">
+          <h3>① 三亚 · 亚龙湾（3晚）<span class="badge-soft">12/26–29</span></h3>
+          <div class="hotel-item">
+            <div class="hotel-top">
+              <span class="hotel-name"><span class="star-tag">四星/4钻</span>亚龙湾海景国际酒店</span>
+              <span class="price">¥1,836 / ¥2,835</span>
+            </div>
+            <div class="hotel-meta">9.1分 · <strong>一线直通白沙滩50m</strong><br>· 房型：<code>园景双床/大床</code>（含双早¥1,836）；<code>高级海景双床</code>（含早¥2,376）；<code>豪华海景双床/大床</code>（含双早¥2,835）；<code>阳台海景双床</code>（含双早¥3,084）</div>
+          </div>
+          <div class="hotel-item">
+            <div class="hotel-top">
+              <span class="hotel-name"><span class="star-tag">四星/4钻</span>亚龙湾天鸿度假酒店</span>
+              <span class="price">¥2,852–2,996</span>
+            </div>
+            <div class="hotel-meta">9.5分 · 二线过小路1–3分达私属沙滩<br>· 房型：<code>全新智能全海景阳台房</code>（35㎡，含双早¥2,852）；<code>180°海景套房</code>（50㎡，含双早¥2,996）</div>
+          </div>
+          <div class="hotel-item">
+            <div class="hotel-top">
+              <span class="hotel-name"><span class="star-tag">四星/4钻</span>亚龙湾爱琴海套房酒店</span>
+              <span class="price">¥1,968 / ¥2,274</span>
+            </div>
+            <div class="hotel-meta">8.9分 · 一线近海大空间套房<br>· 房型：<code>开放海景套房</code>（64㎡，无早¥1,968 / 含双早¥2,274）</div>
+          </div>
+          <div class="hotel-item">
+            <div class="hotel-top">
+              <span class="hotel-name"><span class="star-tag">四星/准五星</span>亚龙湾美爵（原华宇）</span>
+              <span class="price">¥1,583</span>
+            </div>
+            <div class="hotel-meta">9.1分 · 二线紧邻百花谷美食街<br>· 房型：<code>高级大床房 Superior King</code>（无早¥1,583）</div>
+          </div>
+          <div class="hotel-item">
+            <div class="hotel-top">
+              <span class="hotel-name"><span class="star-tag">三星–准四星</span>博后村泳池美宿</span>
+              <span class="price">约¥450–600/晚</span>
+            </div>
+            <div class="hotel-meta">若逸ROY / 云海美宿 · 距沙滩打车5–8分<br>· 房型：<code>庭院/泳池大床或双床房</code>（常规参考价）</div>
+          </div>
+        </div>
+
+        <!-- 万宁 3晚 -->
+        <div class="sub-card">
+          <h3>② 万宁（3晚）<span class="badge-soft" style="background:var(--rose-soft);color:var(--rose);">12/29–01/01 跨年</span></h3>
+          <div class="hotel-item">
+            <div class="hotel-top">
+              <span class="hotel-name"><span class="star-tag">四星/4钻</span>半山海崖灯塔泳池别墅</span>
+              <span class="price">¥1,541 / 3晚</span>
+            </div>
+            <div class="hotel-meta">8.8分 · 石梅湾1.9km / 神州半岛3.2km海崖<br>· 房型：<code>无敌海景灯塔豪华双床</code>（35㎡，3层，含双早¥1,541 / 无早¥1,424）+ 海崖无边泳池</div>
+          </div>
+          <div class="hotel-item">
+            <div class="hotel-top">
+              <span class="hotel-name"><span class="star-tag">五星/5钻</span>神州半岛福朋喜来登</span>
+              <span class="price">¥3,325 / 3晚</span>
+            </div>
+            <div class="hotel-meta">9.3分 · 万豪旗下 · 神州半岛一线海滩<br>· 房型：<code>正海景双床/大床 Ocean View</code>（42㎡，5–6层，含双早¥3,325 / 含1早¥3,088）</div>
+          </div>
+          <div class="hotel-item">
+            <div class="hotel-top">
+              <span class="hotel-name"><span class="star-tag">四星–准五星</span>兴隆希尔顿逸林滨湖</span>
+              <span class="price">约¥500–650/晚</span>
+            </div>
+            <div class="hotel-meta">希尔顿旗下 · 兴隆湖畔（距海滩车程15分）<br>· 房型：<code>滨湖/园景大床或双床房</code>（自带天然温泉泡池，常规参考价）</div>
+          </div>
+          <div class="hotel-item">
+            <div class="hotel-top">
+              <span class="hotel-name"><span class="star-tag">三星–准四星</span>神州/石梅湾海景公寓</span>
+              <span class="price">约¥500–680/晚</span>
+            </div>
+            <div class="hotel-meta">中海神州半岛 / 石梅湾九里正规托管社区<br>· 房型：<code>高层海景一居/两居套房</code>（带阳台洗衣机，步行达海滩，跨年参考价）</div>
+          </div>
+        </div>
+
+        <!-- 海口 1晚 -->
+        <div class="sub-card">
+          <h3>③ 海口（1晚）<span class="badge-soft" style="background:var(--purple-soft);color:var(--purple);">01/01–02</span></h3>
+          <div class="hotel-item">
+            <div class="hotel-top">
+              <span class="hotel-name"><span class="star-tag">四星/4钻</span>宝华海景大酒店</span>
+              <span class="price">¥350 / ¥539</span>
+            </div>
+            <div class="hotel-meta">9.2分 · 滨海大道（距骑楼2.8km）<br>· 房型：<code>海景双床</code>（28㎡，9–10层，无早¥350）；<code>高层海景套房</code>（56㎡，19–24层，无早¥539）</div>
+          </div>
+          <div class="hotel-item">
+            <div class="hotel-top">
+              <span class="hotel-name"><span class="star-tag">五星/5钻</span>海口华彩洲际酒店</span>
+              <span class="price">¥820 / ¥882</span>
+            </div>
+            <div class="hotel-meta">9.5分 · IHG · 海口湾广场一线海景<br>· 房型：<code>经典海景阳台大床</code>（52㎡，无早¥820）；<code>豪华海景双床带浴缸</code>（48㎡，无早¥882）</div>
+          </div>
+          <div class="hotel-item">
+            <div class="hotel-top">
+              <span class="hotel-name"><span class="star-tag">五星/5钻</span>海口威斯汀酒店</span>
+              <span class="price">¥853</span>
+            </div>
+            <div class="hotel-meta">9.4分 · 万豪 · 紧邻海口湾与骑楼老街<br>· 房型：<code>海口湾景双床/大床</code>（47㎡，11–17层带浴缸，无早¥853 / 含双早¥988）</div>
+          </div>
+          <div class="hotel-item">
+            <div class="hotel-top">
+              <span class="hotel-name"><span class="star-tag">五星/5钻</span>海口雅高索菲特</span>
+              <span class="price">¥953</span>
+            </div>
+            <div class="hotel-meta">9.6分 · 雅高 · 滨海大道超高空海景<br>· 房型：<code>高空海景大床带浴缸</code>（45㎡，22–29层，无早¥953 / 含双早¥1,073）</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-bar">
+        🍵 <strong>海口订房小巧思：</strong>1月2日上午要去骑楼旁喝正宗<strong>海口老爸茶</strong>当早午餐，所以海口那一晚直接订<strong>不含早的真海景房</strong>既省钱又不浪费早餐！
+      </div>
+    </section>
+
+    <!-- 四、D1–D8 每日行程 + 专属小地图 -->
+    <section id="itinerary" class="section">
+      <div class="section-head">
+        <h2 class="section-title">📅 D1 – D8 每日小地图、点对点车程与口碑餐厅</h2>
+        <span class="section-note">前半程 28℃ 热带山海 + 跨年海滩，收尾 1 天 1 晚沉浸海口南洋老城烟火</span>
+      </div>
+
+      <div class="day-list">
+        <!-- D1 -->
+        <article class="day-card">
+          <div class="day-head">
+            <div class="day-head-left">
+              <span class="day-num">D1 · 12/26 周六</span>
+              <span class="day-title">北京直飞三亚 · 入住亚龙湾看 28℃ 暖冬蓝海</span>
+            </div>
+            <span class="day-stay">🏨 住：亚龙湾海景房（海景国际 / 天鸿 · 第1晚）</span>
+          </div>
+          <div class="day-body">
+            <div>
+              <div class="block-label">动线与车程</div>
+              <ul class="day-points">
+                <li><strong>航班抵达</strong>：北京直飞三亚凤凰机场（约 4 小时）。</li>
+                <li><strong>打车入住</strong>：机场打网约车至亚龙湾约 <strong>40–50 分钟</strong>（约 ¥95）。</li>
+                <li><strong>傍晚节奏</strong>：换上夏装在海景阳台吹风，下楼亚龙湾细腻白沙滩赤脚散步。</li>
+              </ul>
+            </div>
+            <div class="food-box">
+              <div class="block-label">🍽 当日精选美食</div>
+              <strong>晚餐（亚龙湾百花谷/东榕广场，打车 5 分钟）</strong>：<br>
+              推荐本土直营老牌 <strong>萌哒哒椰子鸡</strong> 或 <strong>椰小鸡</strong>（纯现开三个椰青水不加水）。<br>
+              <strong>必点</strong>：原生态文昌鸡锅、竹荪马蹄、腊味煲仔饭、手打马鲛鱼滑、椰奶冻。
+            </div>
+          </div>
+        </article>
+
+        <!-- D2 -->
+        <article class="day-card">
+          <div class="day-head">
+            <div class="day-head-left">
+              <span class="day-num">D2 · 12/27 周日</span>
+              <span class="day-title">热带天堂森林公园 · 午后太阳湾最美山海公路看玻璃海</span>
+            </div>
+            <span class="day-stay">🏨 住：亚龙湾海景房（第2晚）</span>
+          </div>
+          <div class="day-body">
+            <div>
+              <div class="block-label">动线与车程</div>
+              <ul class="day-points">
+                <li><strong>上午错峰</strong>：09:00 前打车仅 <strong>10–15 分钟</strong> 至 <strong>亚龙湾热带天堂森林公园</strong>，全程观光车上山俯瞰雨林与月牙海岸，轻松不费腿。</li>
+                <li><strong>午后太阳湾（重磅亮点）</strong>：14:30 打车 <strong>10–15 分钟</strong> 上 <strong>太阳湾最美山海公路</strong> 看三亚天花板“果冻玻璃海”！<br><span style="color:var(--text-muted);font-size:12.8px;">💡 通行攻略：太阳湾公路有门岗查验，最稳妥方式是提前预约<strong>太阳湾柏悦 6栋2层「悦厅」海景双人下午茶</strong>（约¥700–900/双人），凭预约凭证畅通入内并逛观景台与艺术公区；返程前提前 15 分钟约车或请礼宾部协助叫车。</span></li>
+              </ul>
+            </div>
+            <div class="food-box">
+              <div class="block-label">🍽 当日精选美食</div>
+              <strong>下午茶</strong>：太阳湾柏悦「悦厅观景台」海天一线双人下午茶（不想去则回亚龙湾泳池/白沙滩躺平）。<br>
+              <strong>晚餐（亚龙湾东榕广场）</strong>：推荐 <strong>太琼糟粕醋</strong> 或 <strong>琼州糟粕醋</strong>，必点酒糟酸汤锅底、海鲜拼盘、鲜牛肉、文昌鸡与清补凉。
+            </div>
+          </div>
+        </article>
+
+        <!-- D3 -->
+        <article class="day-card">
+          <div class="day-head">
+            <div class="day-head-left">
+              <span class="day-num">D3 · 12/28 周一</span>
+              <span class="day-title">西岛百年珊瑚老渔村 · 鹿回头看三亚港湾日落</span>
+            </div>
+            <span class="day-stay">🏨 住：亚龙湾海景房（第3晚）</span>
+          </div>
+          <div class="day-body">
+            <div>
+              <div class="block-label">动线与车程</div>
+              <ul class="day-points">
+                <li><strong>登岛交通</strong>：睡到自然醒，亚龙湾打车至肖旗港码头约 <strong>45–50 分钟</strong> → 快艇 <strong>15 分钟</strong> 上清静原生态的 <strong>西岛</strong>。</li>
+                <li><strong>岛上慢逛</strong>：乘电瓶车逛百年珊瑚石老屋、去 <strong>牛王岭</strong> 看透亮海水与海蚀礁石，临海吹风喝现砍老椰子。</li>
+                <li><strong>傍晚日落</strong>：16:00 离岛，顺路登 <strong>鹿回头山顶</strong>（距码头 25 分钟）看港湾落日，或回酒店 SPA。</li>
+              </ul>
+            </div>
+            <div class="food-box">
+              <div class="block-label">🍽 当日精选美食</div>
+              <strong>午餐</strong>：西岛渔村现炸虾饼、本地炒冰、椰奶清补凉。<br>
+              <strong>晚餐（地道琼菜）</strong>：返程顺路吃 <strong>琼乡阁</strong> 或 <strong>沿江海南鸡饭店</strong>。<br>
+              <strong>必点</strong>：蒜蓉四角豆、白切文昌鸡、黑猪肉粽、海胆蒸蛋。
+            </div>
+          </div>
+        </article>
+
+        <!-- D4 -->
+        <article class="day-card">
+          <div class="day-head">
+            <div class="day-head-left">
+              <span class="day-num">D4 · 12/29 周二</span>
+              <span class="day-title">轻装高速直奔万宁（顺路陵水午歇吃酸粉）· 午后早享万宁海景</span>
+            </div>
+            <span class="day-stay">🏨 住：万宁真海景房（第1晚）</span>
+          </div>
+          <div class="day-body">
+            <div>
+              <div class="block-label">动线与车程（顺风直达不绕路；包车约 ¥280–350 或 动车40分钟直达万宁/神州站）</div>
+              <ul class="day-points">
+                <li><strong>10:30 从容退房</strong>：三亚直奔万宁（高速全程仅约 <strong>1小时30分</strong>），行李随车零负担。</li>
+                <li><strong>途经陵水午歇</strong>：开约 <strong>55 分钟</strong> 顺路在陵水县城花 40 分钟吃碗正宗陵水酸粉，不绕景区赶场。</li>
+                <li><strong>14:00 早早入住万宁</strong>：再开 <strong>40 分钟</strong> 入住万宁海景房，多出整整半天时间在阳台听海、下楼踩沙滩看日落！</li>
+              </ul>
+            </div>
+            <div class="food-box">
+              <div class="block-label">🍽 当日精选美食</div>
+              <strong>途经午餐</strong>：老字号 <strong>正宗陵水酸粉王（原竹棚酸粉王）</strong>，细粉配牛肉干、沙虫干与秘制酸甜卤汁。<br>
+              <strong>晚餐（万宁初体验）</strong>：石梅湾/神州半岛附近吃清爽海鲜小炒或本地椰子鸡，迎着晚风开启万宁 3 晚慢生活。
+            </div>
+          </div>
+        </article>
+
+        <!-- D5 -->
+        <article class="day-card">
+          <div class="day-head">
+            <div class="day-head-left">
+              <span class="day-num">D5 · 12/30 周三</span>
+              <span class="day-title">石梅湾百年青皮林海岸 · 兴隆侨乡南洋味与植物园</span>
+            </div>
+            <span class="day-stay">🏨 住：万宁真海景房（第2晚）</span>
+          </div>
+          <div class="day-body">
+            <div>
+              <div class="block-label">动线与车程</div>
+              <ul class="day-points">
+                <li><strong>上午看海</strong>：漫步 <strong>石梅湾滨海绿道</strong>（一侧珍稀青皮林、一侧蔚蓝海湾），在海边 <strong>凤凰九里书屋</strong> 静坐喝茶看海。</li>
+                <li><strong>午后寻香</strong>：打车 <strong>15–20 分钟</strong>（约 ¥30）至 <strong>兴隆镇</strong> 吃南洋菜喝老咖啡 → 打车 <strong>10 分钟</strong> 慢逛 <strong>兴隆热带植物园</strong>（平缓好走，满园可可香草香）→ 回酒店 <strong>20 分钟</strong>。</li>
+              </ul>
+            </div>
+            <div class="food-box">
+              <div class="block-label">🍽 当日精选美食</div>
+              <strong>午餐 &amp; 下午茶（兴隆华侨老店）</strong>：<br>
+              · <strong>兴隆南洋风味（兴隆老店）</strong>：咸奶油可可卷、斑斓椰冻、咖喱鱼蛋、咖啡糕、热可可<br>
+              · <strong>华南宝</strong>：地道早茶、木薯糕、印尼千层糕<br>
+              · <strong>老兴隆咖啡</strong>：镇上老馆或田新村老咖啡<br>
+              <strong>晚餐</strong>：万宁清蒸和乐蟹 / 东山羊 / 椰奶炖鸡。
+            </div>
+          </div>
+        </article>
+
+        <!-- D6 跨年夜 -->
+        <article class="day-card nye-card">
+          <div class="day-head">
+            <div class="day-head-left">
+              <span class="day-num">D6 · 12/31 周四 · 跨年夜</span>
+              <span class="day-title">桥海牧场绿意 · 山钦湾黑礁石巨浪 · 万宁海边跨年 🎆</span>
+            </div>
+            <span class="day-stay">🏨 住：万宁真海景房（第3晚 · 跨年夜）</span>
+          </div>
+          <div class="day-body">
+            <div>
+              <div class="block-label">动线与车程（下午包半天车约 ¥220–260/车，山钦湾较偏不易打网约车）</div>
+              <ul class="day-points">
+                <li><strong>上午睡懒觉</strong>：彻底睡到自然醒，在酒店温水泳池与灯塔海岸慢步吹风。</li>
+                <li><strong>13:30 牧场绿野</strong>：酒店出发 <strong>15 分钟</strong> 至免费原生态 <strong>桥海牧场</strong>，看椰林、草地、溪流与悠闲吃草的牛群。</li>
+                <li><strong>15:30 壮美海岸</strong>：乘车 <strong>35–40 分钟</strong> 至 <strong>山钦湾</strong>，看黑色火山礁石与雪白巨浪拍岸，18:00 前回酒店准备跨年。</li>
+              </ul>
+              <div class="nye-box">
+                <strong>🎆 跨年烟花弹性双备选（就在万宁零奔波）：</strong><br>
+                ① <strong>想看烟花</strong>：神州半岛一线酒店（福朋/喜来登/君悦）常在海滩联动办跨年秀，<strong>海滩/阳台免费远观</strong>（跨年自助晚宴另自愿收费，建议订房前致电酒店确认当年审批排期）；<br>
+                ② <strong>偏爱静谧</strong>：买好热带水果与起泡酒，在海景房阳台听着海浪声安静迎 2027。
+              </div>
+            </div>
+            <div class="food-box">
+              <div class="block-label">🍽 当日精选美食</div>
+              <strong>跨年晚餐</strong>：<br>
+              推荐在 <strong>神州半岛海景餐厅 / 福朋喜来登海边餐吧</strong> 悠闲享用跨年晚餐（提前 2 天电话确认预约）；或去兴隆吃一顿热乎乎的本地私房海鲜。
+            </div>
+          </div>
+        </article>
+
+        <!-- D7 元旦：万宁 -> 海口 -->
+        <article class="day-card">
+          <div class="day-head">
+            <div class="day-head-left">
+              <span class="day-num">D7 · 01/01 周五 · 元旦</span>
+              <span class="day-title">万宁吃后安粉 → 高铁 1h 进海口 · 云洞图书馆橘色日落</span>
+            </div>
+            <span class="day-stay">🏨 住：海口湾/骑楼旁海景房（1晚）</span>
+          </div>
+          <div class="day-body">
+            <div>
+              <div class="block-label">动线与车程（午后换城，优雅衔接）</div>
+              <ul class="day-points">
+                <li><strong>上午收尾万宁</strong>：新年自然醒，去镇上吃一碗灵魂 <strong>后安粉</strong>，回酒店海滩散步后 11:30 退房。</li>
+                <li><strong>高铁北上海口</strong>：打车 <strong>15 分钟</strong> 至神州/万宁站 → 乘环岛高铁 <strong>约 1 小时</strong> 直达 <strong>海口东站</strong>（二等座约 ¥55）→ 打车 <strong>20 分钟</strong> 入住海口湾高空海景房。</li>
+                <li><strong>16:30 追海湾落日</strong>：打车 <strong>10 分钟</strong>（住威斯汀可步行/短打车）至 <strong>海口湾 · 云洞图书馆</strong>，看夕阳把世纪大桥和海面染成温柔橘红色（馆内需提前小程序预约，外围草坪免费看落日也很绝！）。</li>
+              </ul>
+            </div>
+            <div class="food-box">
+              <div class="block-label">🍽 当日精选美食</div>
+              <strong>早午餐（万宁灵魂）</strong>：本地老店 <strong>后安粉</strong>（猪骨胡椒鲜汤 + 土鸡蛋 + 黄灯笼辣椒酱）。<br>
+              <strong>海口晚餐（二选一地道老琼味）</strong>：<br>
+              · <strong>老海南斋菜煲</strong>（海口传统暖锅：腐竹、木耳、牛杂/肉类 + 灵魂水芹菜，越煮越鲜香）；<br>
+              · <strong>拾味馆 / 琼菜记忆</strong>（稳妥舒适：黑猪骨汤、白切文昌鸡、保亭四角豆、海南鲷鱼扒）。
+            </div>
+          </div>
+        </article>
+
+        <!-- D8 返程：海口慢逛吃 -> 美兰机场 -->
+        <article class="day-card">
+          <div class="day-head">
+            <div class="day-head-left">
+              <span class="day-num">D8 · 01/02 周六</span>
+              <span class="day-title">海口骑楼老街 · 老字号老爸茶早午餐 · 30分钟直达机场回京</span>
+            </div>
+            <span class="day-stay">🏠 从容飞回北京（周日休整一天）</span>
+          </div>
+          <div class="day-body">
+            <div>
+              <div class="block-label">动线与车程（告别赶高铁，极度从容！）</div>
+              <ul class="day-points">
+                <li><strong>09:00 骑楼老街</strong>：退房寄存行李（或带行李放车上），打车 <strong>10 分钟</strong>（住威斯汀可漫步过去）逛 <strong>海口钟楼 &amp; 骑楼老街</strong>（中山路/水巷口南洋雕花老建筑，上午人少光线柔）。</li>
+                <li><strong>10:30 慢喝老爸茶</strong>：步行 5 分钟进本地茶楼喝一顿慢悠悠的 <strong>海口老爸茶</strong> 当早午餐，感受最地道的椰城烟火气。</li>
+                <li><strong>13:30 直奔机场</strong>：市区打车仅 <strong>30 分钟</strong>（约 ¥55）直达 <strong>海口美兰机场</strong>，乘 <strong>CZ 6638</strong>（15:35→19:20 北京大兴）轻松回家！</li>
+              </ul>
+            </div>
+            <div class="food-box">
+              <div class="block-label">🍽 必吃海口老爸茶（二选一，本地人认证）</div>
+              · <strong>恒兴发茶店（水巷口店，骑楼步行5分）</strong>：《早餐中国》市井老字号，必点 <strong>现烤炼奶西多士、叉烧蛋大包、芋头糕</strong>；<br>
+              · <strong>聚福安·传统老爸茶（大英店/海甸岛店，打车10分）</strong>：环境更舒适精致，必点 <strong>福安虾饺皇、酥皮菠萝包、冰咖撞奶、老盐柠檬水</strong>。<br>
+              <em>顺手可在老街/机场带两袋兴隆咖啡豆或黄灯笼辣椒酱作轻伴手礼。</em>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 五、预算精准核算 -->
+    <section id="budget" class="section">
+      <div class="section-head">
+        <h2 class="section-title">💰 8天7晚全海景预算核算（稳控每人 1 万元内）</h2>
+        <div class="tier-switch no-print" role="tablist">
+          <button id="tier-eco" class="tier-btn" onclick="setTier('eco')">人均¥300三四星档（¥6,776/人）</button>
+          <button id="tier-value" class="tier-btn active" onclick="setTier('value')">全海景高性价比档（¥7,275/人）</button>
+          <button id="tier-lux" class="tier-btn" onclick="setTier('lux')">全五星大牌海景档（¥8,546/人）</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>费用项目</th>
+              <th>具体包含明细</th>
+              <th>单人预算</th>
+              <th>两人合计</th>
+            </tr>
+          </thead>
+          <tbody id="budget-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="budget-summary">
+        <div>
+          <div style="font-size:13px;color:var(--text-muted);">当前档位估算总费用（含机票、7晚全真海景含税房费、包车高铁、吃喝与SPA）</div>
+          <div id="budget-note" style="font-size:13.5px;font-weight:600;color:var(--text);margin-top:2px;"></div>
+        </div>
+        <div style="text-align:right;">
+          <div id="budget-per" class="budget-big">¥6,914 / 人</div>
+          <div id="budget-total" style="font-size:12.5px;color:var(--text-muted);">两人合计约 ¥13,828</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 六、行前必做勾选清单 -->
+    <section id="checklist" class="section">
+      <div class="section-head">
+        <h2 class="section-title">✅ 临行必做备忘清单（可点击勾选）</h2>
+        <span class="section-note">状态自动保存在当前设备浏览器中</span>
+      </div>
+      <ul class="checklist" id="checklist-ul"></ul>
+    </section>
+
+    <footer class="footer">
+      <span>海南「三亚3晚 + 万宁3晚 + 海口1晚」8天7晚跨年慢游正式方案（2026.12.26 — 2027.01.02）</span>
+      <span>·</span>
+      <span>机票与酒店价格为 12月13日实测参考，下单请以实时页面为准</span>
+      <button class="btn no-print" onclick="window.print()">🖨 打印 / 存为 PDF</button>
+    </footer>
+  </div>
+
+  <script>
+    // 1. 全程互动地图（D1 -> D8）
+    const STOPS = [
+      { id: 1, day: 'D1 · 12/26 周六', tag: '直飞约4h', name: '三亚凤凰机场 SYX', x: 266, y: 248, tx: 248, ty: 244, anchor: 'end', color: '#0284c7', desc: '北京直飞抵达三亚，打车 30–45 分钟入住大东海/亚龙湾真海景房；傍晚沙滩吹风，晚餐吃萌哒哒/椰小鸡椰子鸡。' },
+      { id: 2, day: 'D2 · 12/27 周日', tag: '住三亚3晚', name: '热带天堂森林公园 · 海滩', x: 350, y: 274, tx: 368, ty: 278, anchor: 'start', color: '#d97706', desc: '上午观光车登森林公园俯瞰月牙湾，下午海景房泳池与白沙滩躺平；晚餐吃太琼/琼州糟粕醋火锅。' },
+      { id: 3, day: 'D3 · 12/28 周一', tag: '快艇15分钟', name: '西岛老渔村 · 鹿回头日落', x: 222, y: 282, tx: 204, ty: 286, anchor: 'end', color: '#0891b2', desc: '逛百年珊瑚石老渔村与牛王岭清澈礁石海，傍晚登鹿回头看三亚港湾落日，晚餐吃地道琼乡阁/沿江琼菜。' },
+      { id: 4, day: 'D4 · 12/29 周二', tag: '直奔万宁1.5h', name: '途经陵水午歇 → 入住万宁', x: 460, y: 244, tx: 478, ty: 248, anchor: 'start', color: '#d97706', desc: '10:30 三亚退房直奔万宁，途中陵水吃碗正宗酸粉，14:00 早早入住万宁真海景房看海躺平。' },
+      { id: 5, day: 'D5 · 12/30 周三', tag: '住万宁3晚', name: '石梅湾青皮林 · 兴隆植物园', x: 534, y: 198, tx: 552, ty: 202, anchor: 'start', color: '#0d9488', desc: '漫步石梅湾绿道与凤凰九里书屋，打车 15 分钟至兴隆吃南洋风味/华南宝/老咖啡，慢逛热带植物园。' },
+      { id: 6, day: 'D6 · 12/31 跨年', tag: '海边跨年烟花', name: '桥海牧场 · 山钦湾 · 跨年🎆', x: 576, y: 152, tx: 594, ty: 156, anchor: 'start', color: '#dc264c', nye: true, desc: '下午包半天车看桥海牧场绿意与山钦湾火山黑礁石；晚间在神州半岛海滩看烟花倒计时或海景阳台安静迎新年。' },
+      { id: 7, day: 'D7 · 01/01 元旦', tag: '高铁1h·住海口1晚', name: '海口湾 · 云洞图书馆日落', x: 548, y: 64, tx: 530, ty: 60, anchor: 'end', color: '#7c3aed', desc: '上午万宁吃完后安粉乘高铁 1 小时进海口入住海口湾高空海景房；傍晚去云洞图书馆看橘色落日，晚餐吃斋菜煲/老琼菜。' },
+      { id: 8, day: 'D8 · 01/02 周六', tag: '骑楼老爸茶·回京', name: '骑楼老街 → 美兰机场回京', x: 612, y: 64, tx: 612, ty: 94, anchor: 'middle', color: '#0284c7', desc: '上午慢逛骑楼老街、喝恒兴发/聚福安老爸茶当早午餐，13:30 打车 30 分钟直达美兰机场，乘 CZ6638 轻松回京。' }
+    ];
+
+    let activeStop = 0;
+
+    function renderMap() {
+      const layer = document.getElementById('map-nodes-layer');
+      layer.innerHTML = STOPS.map((st, idx) => {
+        const active = idx === activeStop;
+        const r = active ? 13 : 10.5;
+        const pulse = (st.nye || active)
+          ? `<circle cx="${st.x}" cy="${st.y}" r="${r + 2}" fill="none" stroke="${st.color}" stroke-width="2" opacity="0.8">
+               <animate attributeName="r" from="${r}" to="${r + 13}" dur="2s" repeatCount="indefinite"/>
+               <animate attributeName="opacity" from="0.85" to="0" dur="2s" repeatCount="indefinite"/>
+             </circle>`
+          : '';
+        return `
+          <g class="map-node" onclick="setStop(${idx})">
+            ${pulse}
+            <circle class="main-dot" cx="${st.x}" cy="${st.y}" r="${r}" fill="${st.color}" stroke="#ffffff" stroke-width="${active ? 3 : 2}"/>
+            <text x="${st.x}" y="${st.y + 4}" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#ffffff;pointer-events:none;">${st.id}</text>
+            <text x="${st.tx}" y="${st.ty}" text-anchor="${st.anchor}" class="svg-lbl" style="${active ? 'fill:' + st.color + ';' : ''}">${st.name}</text>
+          </g>
+        `;
+      }).join('');
+
+      const cur = STOPS[activeStop];
+      const badge = document.getElementById('panel-badge');
+      badge.textContent = `第 ${cur.id} 站 · ${cur.day}`;
+      badge.style.background = cur.color;
+      document.getElementById('panel-tag').textContent = cur.tag;
+      document.getElementById('panel-title').textContent = cur.name;
+      document.getElementById('panel-desc').textContent = cur.desc;
+    }
+
+    function setStop(idx) { activeStop = idx; renderMap(); }
+    function stepStop(delta) { activeStop = (activeStop + delta + STOPS.length) % STOPS.length; renderMap(); }
+
+    // 2. 每日专属可视化路线小地图（D1–D8）
+    function makeMiniPill(x, y, text, color) {
+      const w = Math.max(58, text.length * 10.5 + 16);
+      return `
+        <g transform="translate(${x}, ${y})">
+          <rect x="${-w / 2}" y="-11" width="${w}" height="21" rx="10.5" fill="#ffffff" stroke="${color}" stroke-width="1.2"/>
+          <text x="0" y="3.5" text-anchor="middle" style="font-size:11px;font-weight:600;fill:${color};">${text}</text>
+        </g>
+      `;
+    }
+
+    function makeMiniNode(n, idx) {
+      const r = n.nye ? 11.5 : 10;
+      const pulse = n.nye
+        ? `<circle cx="${n.x}" cy="${n.y}" r="12" fill="none" stroke="${n.color}" stroke-width="2" opacity="0.8">
+             <animate attributeName="r" from="11" to="23" dur="2s" repeatCount="indefinite"/>
+             <animate attributeName="opacity" from="0.85" to="0" dur="2s" repeatCount="indefinite"/>
+           </circle>`
+        : '';
+      const ly = n.pos === 'top' ? n.y - 18 : n.y + 24;
+      const sy = n.pos === 'top' ? n.y - 33 : n.y + 39;
+      return `
+        ${pulse}
+        <circle cx="${n.x}" cy="${n.y}" r="${r}" fill="${n.color}" stroke="#ffffff" stroke-width="2.2"/>
+        <text x="${n.x}" y="${n.y + 4}" text-anchor="middle" style="font-size:11.5px;font-weight:700;fill:#ffffff;">${idx + 1}</text>
+        <text x="${n.x}" y="${ly}" text-anchor="middle" class="mini-lbl" style="${n.nye ? 'fill:#be123c;' : ''}">${n.title}</text>
+        ${n.sub ? `<text x="${n.x}" y="${sy}" text-anchor="middle" class="mini-sub">${n.sub}</text>` : ''}
+      `;
+    }
+
+    const DAILY_MINI_MAPS = [
+      // D1
+      {
+        bg: `<path d="M0,92 Q220,76 460,94 T780,86 L780,136 L0,136 Z" fill="#d6effb"/>
+             <text x="680" y="124" style="font-size:11px;font-style:italic;fill:#64748b;opacity:0.8;">三亚南海海域</text>`,
+        edges: [
+          { d: 'M 86,44 Q 170,22 246,58', color: '#0284c7', dash: true, pill: [168, 28, '✈ 直飞约4h'] },
+          { d: 'M 272,64 Q 390,74 494,72', color: '#d97706', dash: false, pill: [386, 56, '🚗 30–45分'] },
+          { d: 'M 520,70 Q 605,60 676,60', color: '#0d9488', dash: false, pill: [600, 48, '🚗 5–10分'] }
+        ],
+        nodes: [
+          { x: 74, y: 46, color: '#0284c7', title: '北京出发', sub: '首都 / 大兴' },
+          { x: 260, y: 64, color: '#0284c7', title: '三亚凤凰机场', sub: 'SYX 落地' },
+          { x: 508, y: 72, color: '#d97706', title: '三亚真海景酒店', sub: '大东海 / 亚龙湾' },
+          { x: 690, y: 60, color: '#0d9488', title: '萌哒哒/椰小鸡', sub: '现开椰青文昌鸡' }
+        ]
+      },
+      // D2
+      {
+        bg: `<path d="M160,72 Q265,12 375,68 Q435,28 505,74 L505,82 L160,82 Z" fill="#dcfce7" opacity="0.85"/>
+             <path d="M0,98 Q260,84 520,100 T780,90 L780,136 L0,136 Z" fill="#d6effb"/>
+             <text x="275" y="22" style="font-size:11px;fill:#15803d;opacity:0.8;">雨林山脊 · 太阳湾玻璃海</text>`,
+        edges: [
+          { d: 'M 106,78 Q 195,46 286,44', color: '#16a34a', dash: false, pill: [188, 44, '🚗 上山12分'] },
+          { d: 'M 314,46 Q 422,52 508,78', color: '#0891b2', dash: false, pill: [425, 48, '🚗 太阳湾15分'] },
+          { d: 'M 534,82 Q 612,72 676,72', color: '#d97706', dash: false, pill: [606, 62, '🚗 返湾15分'] }
+        ],
+        nodes: [
+          { x: 94, y: 82, color: '#0284c7', title: '亚龙湾海景酒店', sub: '海景国际 / 天鸿' },
+          { x: 300, y: 44, color: '#16a34a', title: '热带天堂森林公园', sub: '观光车俯瞰月牙湾' },
+          { x: 522, y: 82, color: '#0891b2', title: '太阳湾山海公路', sub: '柏悦观景台下午茶' },
+          { x: 690, y: 72, color: '#d97706', title: '太琼/琼州糟粕醋', sub: '非遗酸汤火锅' }
+        ]
+      },
+      // D3
+      {
+        bg: `<path d="M0,74 Q220,68 410,80 T780,72 L780,136 L0,136 Z" fill="#d6effb"/>
+             <ellipse cx="475" cy="96" rx="46" ry="18" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+             <text x="580" y="124" style="font-size:11px;font-style:italic;fill:#64748b;opacity:0.8;">三亚湾海域</text>`,
+        edges: [
+          { d: 'M 98,50 Q 190,46 272,52', color: '#d97706', dash: false, pill: [186, 36, '🚗 35–50分'] },
+          { d: 'M 296,58 Q 375,88 456,94', color: '#0891b2', dash: true, pill: [368, 86, '⛵ 快艇15分'] },
+          { d: 'M 490,90 Q 585,68 672,54', color: '#e07a24', dash: true, pill: [586, 60, '⛵+🚗 25分'] }
+        ],
+        nodes: [
+          { x: 84, y: 50, color: '#d97706', title: '三亚出发', sub: '自然醒' },
+          { x: 286, y: 52, color: '#0284c7', title: '肖旗港码头', sub: '乘快艇登岛' },
+          { x: 472, y: 96, color: '#0891b2', title: '西岛 · 牛王岭', sub: '珊瑚老渔村', pos: 'top' },
+          { x: 686, y: 52, color: '#e07a24', title: '鹿回头日落 / 琼菜', sub: '琼乡阁·沿江鸡饭' }
+        ]
+      },
+      // D4
+      {
+        bg: `<path d="M120,136 Q380,114 780,68 L780,136 Z" fill="#d6effb"/>
+             <text x="600" y="124" style="font-size:11px;font-style:italic;fill:#64748b;opacity:0.8;">高速直达万宁 ↗ 不绕路</text>`,
+        edges: [
+          { d: 'M 96,88 Q 186,80 264,74', color: '#d97706', dash: false, pill: [180, 62, '🚗 高速55分'] },
+          { d: 'M 290,72 Q 390,62 478,56', color: '#0d9488', dash: false, pill: [386, 46, '🚗 40分直达'] },
+          { d: 'M 504,54 Q 600,46 676,42', color: '#0891b2', dash: true, pill: [592, 34, '🌅 下午慢享受'] }
+        ],
+        nodes: [
+          { x: 82, y: 90, color: '#0284c7', title: '三亚酒店退房', sub: '10:30 行李随车' },
+          { x: 278, y: 74, color: '#d97706', title: '途经陵水午歇', sub: '顺路吃碗正宗酸粉' },
+          { x: 492, y: 56, color: '#0d9488', title: '14:00 入住万宁', sub: '推窗看海·早入住' },
+          { x: 690, y: 42, color: '#0891b2', title: '海滩日落躺平', sub: '石梅湾 / 神州半岛' }
+        ]
+      },
+      // D5
+      {
+        bg: `<path d="M0,100 Q150,86 260,104 L260,136 L0,136 Z" fill="#d6effb"/>
+             <path d="M290,32 Q460,14 630,36 L630,96 L290,96 Z" fill="#ecfdf5" opacity="0.9"/>
+             <text x="458" y="22" text-anchor="middle" style="font-size:11px;fill:#047857;opacity:0.8;">兴隆华侨农场 · 香草咖啡带</text>`,
+        edges: [
+          { d: 'M 110,76 Q 222,56 324,54', color: '#0d9488', dash: false, pill: [216, 46, '🚗 打车15分'] },
+          { d: 'M 350,54 Q 446,52 528,58', color: '#16a34a', dash: false, pill: [440, 42, '🚗 10分钟'] },
+          { d: 'M 554,62 Q 624,72 678,76', color: '#d97706', dash: false, pill: [620, 56, '🚗 20分回湾'] }
+        ],
+        nodes: [
+          { x: 96, y: 78, color: '#0891b2', title: '石梅湾青皮林', sub: '绿道·九里书屋' },
+          { x: 338, y: 54, color: '#d97706', title: '兴隆镇南洋老店', sub: '南洋风味/华南宝/咖啡' },
+          { x: 542, y: 60, color: '#16a34a', title: '兴隆热带植物园', sub: '平路赏可可香草' },
+          { x: 692, y: 78, color: '#0d9488', title: '回湾晚餐', sub: '清蒸和乐蟹/东山羊' }
+        ]
+      },
+      // D6 跨年夜
+      {
+        bg: `<path d="M180,30 Q290,14 380,36 L380,86 L180,86 Z" fill="#ecfdf5"/>
+             <path d="M405,78 Q590,62 780,82 L780,136 L405,136 Z" fill="#ffe4e9" opacity="0.65"/>
+             <text x="275" y="22" text-anchor="middle" style="font-size:11px;fill:#15803d;opacity:0.8;">原生态牧场绿地</text>`,
+        edges: [
+          { d: 'M 98,74 Q 178,52 252,50', color: '#16a34a', dash: false, pill: [174, 44, '🚗 包车15分'] },
+          { d: 'M 278,50 Q 375,46 462,54', color: '#d97706', dash: false, pill: [370, 36, '🚗 向北38分'] },
+          { d: 'M 488,58 Q 582,70 668,74', color: '#dc264c', dash: false, pill: [580, 52, '🚗 45分回海滩'] }
+        ],
+        nodes: [
+          { x: 84, y: 76, color: '#0284c7', title: '神州半岛出发', sub: '13:30 睡醒再走' },
+          { x: 266, y: 50, color: '#16a34a', title: '桥海牧场', sub: '草地溪流与牛群' },
+          { x: 476, y: 54, color: '#475569', title: '山钦湾黑礁石', sub: '火山岩白浪大景' },
+          { x: 684, y: 76, color: '#dc264c', title: '海滩跨年烟花🎆', sub: '12/31 下楼即看', nye: true }
+        ]
+      },
+      // D7 元旦：万宁吃后安粉 -> 高铁1h赴海口 -> 海口湾云洞图书馆日落 -> 斋菜煲/老琼菜
+      {
+        bg: `<path d="M460,92 Q620,76 780,92 L780,136 L460,136 Z" fill="#d6effb"/>
+             <circle cx="670" cy="36" r="15" fill="#fed7aa" opacity="0.75"/>
+             <text x="580" y="124" style="font-size:11px;font-style:italic;fill:#64748b;opacity:0.8;">海口湾橘色落日海岸</text>`,
+        edges: [
+          { d: 'M 98,74 Q 178,70 250,66', color: '#d97706', dash: false, pill: [174, 54, '🚗 15分去站'] },
+          { d: 'M 276,64 Q 380,54 474,58', color: '#7c3aed', dash: true, pill: [376, 44, '🚄 高铁1h赴海口'] },
+          { d: 'M 500,60 Q 588,68 670,68', color: '#e07a24', dash: false, pill: [586, 52, '🚗 10分追落日'] }
+        ],
+        nodes: [
+          { x: 84, y: 76, color: '#d97706', title: '万宁吃后安粉', sub: '11:30 退房告别' },
+          { x: 264, y: 66, color: '#7c3aed', title: '神州 / 万宁站', sub: '环岛动车北上' },
+          { x: 488, y: 60, color: '#0284c7', title: '海口湾海景房', sub: '威斯汀/洲际/宝华' },
+          { x: 684, y: 68, color: '#e07a24', title: '云洞日落 · 斋菜煲', sub: '世纪大桥橘色晚霞' }
+        ]
+      },
+      // D8 返程：海口骑楼老街 -> 恒兴发/聚福安老爸茶 -> 30分直达美兰机场 -> 直飞北京
+      {
+        bg: `<rect x="44" y="22" width="320" height="72" rx="14" fill="#fef3c7" opacity="0.55"/>
+             <path d="M400,104 Q590,88 780,72 L780,136 L400,136 Z" fill="#d6effb"/>
+             <text x="204" y="18" text-anchor="middle" style="font-size:11px;fill:#b45309;opacity:0.85;">海口百年南洋骑楼与市井茶楼</text>`,
+        edges: [
+          { d: 'M 102,68 Q 186,62 264,62', color: '#d97706', dash: false, pill: [184, 50, '🚶 步行5–10分'] },
+          { d: 'M 290,64 Q 388,66 476,62', color: '#0d9488', dash: false, pill: [384, 50, '🚕 30分直达机场'] },
+          { d: 'M 502,58 Q 600,40 682,38', color: '#0284c7', dash: true, pill: [594, 30, '✈ 直飞3h45m'] }
+        ],
+        nodes: [
+          { x: 88, y: 68, color: '#d97706', title: '钟楼 & 骑楼老街', sub: '09:00 慢逛老建筑' },
+          { x: 278, y: 62, color: '#e07a24', title: '恒兴发 / 聚福安', sub: '10:30 老爸茶早午餐' },
+          { x: 490, y: 60, color: '#0d9488', title: '海口美兰机场 HAK', sub: '13:30 从容值机' },
+          { x: 696, y: 38, color: '#0284c7', title: '直飞回北京', sub: 'CZ6638 19:20 抵京' }
+        ]
+      }
+    ];
+
+    function renderDailyMiniMaps() {
+      const cards = document.querySelectorAll('#itinerary .day-card');
+      cards.forEach((card, idx) => {
+        const cfg = DAILY_MINI_MAPS[idx];
+        if (!cfg) return;
+        const mId = `m${idx}`;
+        const edgesHtml = cfg.edges.map((e, ei) => {
+          const anim = e.dash
+            ? `<animate attributeName="stroke-dashoffset" from="0" to="-160" dur="10s" repeatCount="indefinite"/>`
+            : '';
+          return `
+            <path d="${e.d}" fill="none" stroke="${e.color}" stroke-width="2.4" ${e.dash ? 'stroke-dasharray="6 4"' : ''} marker-end="url(#arr-${mId}-${ei})">
+              ${anim}
+            </path>
+            ${makeMiniPill(e.pill[0], e.pill[1], e.pill[2], e.color)}
+          `;
+        }).join('');
+
+        const markersHtml = cfg.edges.map((e, ei) => `
+          <marker id="arr-${mId}-${ei}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="${e.color}"/>
+          </marker>
+        `).join('');
+
+        const nodesHtml = cfg.nodes.map((n, ni) => makeMiniNode(n, ni)).join('');
+
+        const wrap = document.createElement('div');
+        wrap.className = 'day-mini-map-wrap';
+        wrap.innerHTML = `
+          <div class="day-mini-map-box">
+            <div class="day-mini-map-inner">
+              <svg class="mini-svg" viewBox="0 0 780 136" xmlns="http://www.w3.org/2000/svg" aria-label="D${idx + 1} 当日行程路线图">
+                <defs>${markersHtml}</defs>
+                ${cfg.bg}
+                ${edgesHtml}
+                ${nodesHtml}
+              </svg>
+            </div>
+          </div>
+        `;
+        const body = card.querySelector('.day-body');
+        card.insertBefore(wrap, body);
+      });
+    }
+
+    // 3. 预算档位切换（三亚3 + 万宁3 + 海口1 · 三档可选）
+    const BUDGETS = {
+      eco: {
+        note: '每晚人均不到 ¥300！住亚龙湾一线直通沙滩园景含双早 + 万宁半山海崖无敌海景含双早 + 海口海景双床，整趟仅 ¥6,776/人！',
+        rows: [
+          { item: '往返直飞机票（含税）', detail: '北京→三亚（CA1345 ¥1,585）+ 海口→北京（CZ6638 下午班 ¥757）', per: 2342 },
+          { item: '7晚三四星精选（2人拼房含税）', detail: '亚龙湾海景国际园景含双早 3晚（¥1,836，换爱琴海海景套房仅+¥66/人）+ 万宁半山海崖灯塔海景含双早 3晚（¥1,541）+ 海口宝华海景双床 1晚（¥350）', per: 1864 },
+          { item: '包车 + 环岛高铁 + 打车', detail: 'D4三亚直奔万宁专车 + D6半日包车 + D7环岛高铁至海口东 + 三城打车', per: 520 },
+          { item: '三城地道美食（8天）', detail: '椰子鸡、糟粕醋、琼菜、陵水酸粉、兴隆南洋菜、和乐蟹、后安粉、海口斋菜煲与老爸茶', per: 1400 },
+          { item: '轻度门票 + 舒享 SPA', detail: '热带天堂森林公园 + 西岛船票 + 兴隆植物园（约¥300）+ 1–2次全身 SPA（约¥350）', per: 650 }
+        ]
+      },
+      value: {
+        note: '亚龙湾一线直通沙滩海景国际 + 万宁半山海崖灯塔无敌海景 + 海口湾海景，人均仅 ¥7,275，距离 1 万预算还剩 ¥2,700+！',
+        rows: [
+          { item: '往返直飞机票（含税）', detail: '北京→三亚（CA1345 ¥1,585）+ 海口→北京（CZ6638 下午班 ¥757）', per: 2342 },
+          { item: '7晚全真海景房（2人拼房含税）', detail: '亚龙湾海景国际豪华海景含双早 3晚（¥2,835）+ 万宁半山海崖灯塔 35㎡海景含双早 3晚（¥1,541）+ 海口宝华海景双床无早 1晚（¥350）', per: 2363 },
+          { item: '包车 + 环岛高铁 + 打车', detail: 'D4三亚直奔万宁专车 + D6半日包车 + D7环岛高铁至海口东 + 三城打车', per: 520 },
+          { item: '三城地道美食（8天）', detail: '椰子鸡、糟粕醋、琼菜、陵水酸粉、兴隆南洋菜、和乐蟹、后安粉、海口斋菜煲与老爸茶', per: 1400 },
+          { item: '轻度门票 + 舒享 SPA', detail: '热带天堂森林公园 + 西岛船票 + 兴隆植物园（约¥300）+ 1–2次全身 SPA（约¥350）', per: 650 }
+        ]
+      },
+      lux: {
+        note: '全程住亚龙湾天鸿 180° 海景套房 + 万宁神州半岛福朋喜来登正海景含双早 + 五星海口威斯汀高空湾景，体验拉满且稳控 ¥8,600 内！',
+        rows: [
+          { item: '往返直飞机票（含税）', detail: '北京→三亚（MU6377 早班 ¥1,632）+ 海口→北京（CZ6638 下午班 ¥757）', per: 2389 },
+          { item: '7晚大牌全海景（2人拼房含税）', detail: '亚龙湾天鸿 50㎡ 180°海景套房含双早 3晚（¥2,996）+ 万宁福朋喜来登 42㎡正海景含双早 3晚（¥3,325）+ 海口威斯汀 47㎡高空湾景无早 1晚（¥853）', per: 3587 },
+          { item: '包车 + 环岛高铁 + 打车', detail: 'D4三亚直奔万宁专车 + D6半日包车 + D7环岛高铁至海口东 + 三城打车', per: 520 },
+          { item: '三城地道美食（8天）', detail: '椰子鸡、糟粕醋、兴隆南洋菜、和乐蟹、跨年海景餐、海口老琼菜与老爸茶', per: 1400 },
+          { item: '轻度门票 + 舒享 SPA', detail: '森林公园 + 西岛 + 兴隆植物园门票 + 1–2次酒店/高分馆 SPA', per: 650 }
+        ]
+      }
+    };
+
+    function setTier(key) {
+      document.getElementById('tier-eco').classList.toggle('active', key === 'eco');
+      document.getElementById('tier-value').classList.toggle('active', key === 'value');
+      document.getElementById('tier-lux').classList.toggle('active', key === 'lux');
+
+      const data = BUDGETS[key];
+      const tbody = document.getElementById('budget-tbody');
+      let sumPer = 0;
+      tbody.innerHTML = data.rows.map(r => {
+        sumPer += r.per;
+        return `
+          <tr>
+            <td><strong>${r.item}</strong></td>
+            <td style="color:var(--text-muted);">${r.detail}</td>
+            <td class="price">¥${r.per.toLocaleString()}</td>
+            <td style="white-space:nowrap;">¥${(r.per * 2).toLocaleString()}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('budget-note').textContent = data.note;
+      document.getElementById('budget-per').textContent = `¥${sumPer.toLocaleString()} / 人`;
+      document.getElementById('budget-total').textContent = `两人合计约 ¥${(sumPer * 2).toLocaleString()}`;
+    }
+
+    // 4. 可勾选行前备忘清单
+    const CHECK_ITEMS = [
+      '锁机票：12/26 北京→三亚（CA1345余票紧张）+ 01/02 海口→北京（强烈建议选 15:35 CZ6638，上午安心逛骑楼喝老爸茶）',
+      '锁 7 晚真海景房：亚龙湾（海景国际 / 天鸿）3晚 + 万宁（半山海崖灯塔 / 福朋喜来登）3晚 + 海口 1 晚（订无早）',
+      '设闹钟抢高铁：12月18日 12306 放票，抢 01/01 午间「神州站/万宁站 → 海口东站」环岛高铁票',
+      '预约两项高颜值体验：D2 太阳湾柏悦「悦厅」下午茶（凭凭证过门岗看山海公路）+ D7「海口云洞图书馆」官方小程序',
+      '致电确认跨年排期：订好万宁酒店后致电礼宾部确认 12/31 当晚神州半岛海滩烟花/活动时间',
+      '提前 3 天约两段车：D4（三亚直奔万宁专车约1.5h）与 D6（桥海牧场 + 山钦湾半天车）',
+      '穿衣打包：三亚万宁白天 25–30℃ 夏装裙子 + 泳衣；海口 16–24℃ 偏清凉，务必带 1–2 件长袖薄外套/卫衣与长裤',
+      '防晒装备：高倍防晒霜、墨镜、遮阳帽与拖鞋（中午三亚/万宁海水约 24–25℃ 可下海）',
+      '证件与随身备药：身份证、充电宝、少量晕船贴（西岛快艇备用）及常规肠胃药'
+    ];
+    const STORAGE_KEY = 'hainan_3_3_1_2026_checklist_v1';
+
+    function loadChecks() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; }
+    }
+    function saveChecks(obj) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); } catch {}
+    }
+
+    function renderChecklist() {
+      const state = loadChecks();
+      const ul = document.getElementById('checklist-ul');
+      ul.innerHTML = CHECK_ITEMS.map((txt, idx) => {
+        const checked = !!state[idx];
+        return `
+          <li>
+            <label class="check-item ${checked ? 'done' : ''}">
+              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck(${idx}, this.checked)" />
+              <span>${txt}</span>
+            </label>
+          </li>
+        `;
+      }).join('');
+    }
+
+    function toggleCheck(idx, isChecked) {
+      const state = loadChecks();
+      state[idx] = isChecked;
+      saveChecks(state);
+      renderChecklist();
+    }
+
+    // 初始化
+    renderMap();
+    renderDailyMiniMaps();
+    setTier('value');
+    renderChecklist();
+  </script>
+</body>
+</html>
